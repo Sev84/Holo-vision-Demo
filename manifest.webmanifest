@@ -1,0 +1,19 @@
+{
+  "name": "SAFE SIGNAL Erişilebilir Afet Eğitimi",
+  "short_name": "SAFE SIGNAL",
+  "description": "Fiziksel afet eğitim materyalini QR destekli etkileşimlerle pekiştiren erişilebilir web uygulaması.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#103a34",
+  "icons": [
+    {
+      "src": "logo111111.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
