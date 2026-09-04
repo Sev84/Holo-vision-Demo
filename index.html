@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#103a34">
-  <meta name="description" content="SAFE SIGNAL; afet kaynaklı ikincil riskleri renk, biçim, piktogram, kısa metin, ses ve QR destekli fiziksel eğitim materyalleriyle öğreten erişilebilir bir eğitim platformudur.">
+  <meta name="description" content="SAFE SIGNAL; kamu alanlarında tehlike, maruziyet, zarar görebilirlik ve kapasiteyi değerlendirmeyi; erişilebilir sinyali anlamayı ve doğru davranışı uygulamayı öğreten web destekli fiziksel afet eğitim materyalidir.">
   <title>SAFE SIGNAL | Erişilebilir Afet Eğitimi</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="logo1.png" type="image/png">
@@ -38,8 +38,9 @@
     <nav aria-label="Ana menü">
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">Menü</button>
       <ul id="primary-menu">
-        <li><a href="#nasil-calisir">Nasıl çalışır?</a></li>
-        <li><a href="#senaryolar">Senaryolar</a></li>
+        <li><a href="#risk-lab">Riski tanı</a></li>
+        <li><a href="#sinyal">Sinyali anla</a></li>
+        <li><a href="#eylem">Eyleme dönüştür</a></li>
         <li><a href="#qr-lab">QR okut</a></li>
         <li><a href="#kitap">Etkileşimli kitap</a></li>
         <li><a href="#indirilebilirler">İndirilebilirler</a></li>
@@ -51,10 +52,10 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow">HOLO-VISION eğitim materyali geliştirme hattı</p>
-        <h1 id="hero-title">Bir uyarıyı görmek yetmez.<br><span>Doğru davranışa dönüşmeli.</span></h1>
-        <p class="hero-lead">SAFE SIGNAL; deprem, yangın, sel ve şiddetli hava olaylarından sonra kamu alanlarında oluşabilecek ikincil riskleri, herkes için anlaşılır fiziksel kartlar ve erişilebilir web desteğiyle öğretir.</p>
+        <h1 id="hero-title">Tehlikeyi gör.<br><span>Sinyali anla, eyleme geç.</span></h1>
+        <p class="hero-lead">SAFE SIGNAL; kamu alanlarındaki afet riskini tanımayı, erişilebilir uyarıyı çözmeyi ve doğru davranışı uygulamayı fiziksel kartlar, mevcut proje görselleri ve erişilebilir web desteğiyle öğretir.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#senaryolar">Senaryoyu başlat</a>
+          <a class="button primary" href="#risk-lab">Risk görevini başlat</a>
           <a class="button secondary" href="#qr-lab">QR kod okut</a>
         </div>
         <ul class="trust-list" aria-label="Temel özellikler">
@@ -77,9 +78,126 @@
       </figure>
     </section>
 
-    <section class="section surface" id="nasil-calisir" aria-labelledby="method-title">
+    <section class="learning-route" aria-label="SAFE SIGNAL öğrenme rotası">
+      <ol>
+        <li><span>1</span><strong>Riski tanı</strong><small>Tehlike · maruziyet · zarar görebilirlik · kapasite</small></li>
+        <li><span>2</span><strong>Sinyali anla</strong><small>Renk · biçim · piktogram · metin · ses</small></li>
+        <li><span>3</span><strong>Eyleme dönüştür</strong><small>Sırala · gerekçelendir · akranınla doğrula</small></li>
+        <li><span>4</span><strong>Paylaş ve uygula</strong><small>Yazdır · yerel eylem formunu tamamla</small></li>
+      </ol>
+    </section>
+
+    <section class="section surface risk-lab" id="risk-lab" aria-labelledby="risk-title">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">1 · RİSKİ TANI</p>
+          <h2 id="risk-title">Riskin dört bileşenini birlikte değerlendir</h2>
+          <p>Bir kamu alanı seç; tehlike, maruziyet, zarar görebilirlik ve kapasite düzeylerini gerekçelendir. Oluşan değer yalnız eğitim amaçlı bir öncelik göstergesidir; resmî risk hesabı veya afet tahmini değildir.</p>
+        </div>
+        <div class="risk-formula" aria-label="Basitleştirilmiş eğitim modeli">
+          <span>Tehlike × Maruziyet × Zarar görebilirlik</span>
+          <strong>Kapasite</strong>
+          <small>= eğitim önceliği</small>
+        </div>
+      </div>
+
+      <div class="risk-area-tabs" id="risk-area-tabs" role="tablist" aria-label="Risk değerlendirmesi için kamu alanı seçimi"></div>
+
+      <div class="risk-workspace" id="risk-panel" role="tabpanel" aria-labelledby="risk-tab-durak">
+        <article class="risk-scene" aria-labelledby="risk-scene-title">
+          <div class="risk-scene-image">
+            <img id="risk-scene-image" src="DURAK.png" alt="">
+          </div>
+          <p class="scenario-location" id="risk-scene-location"></p>
+          <h3 id="risk-scene-title"></h3>
+          <p id="risk-scene-prompt"></p>
+          <dl class="risk-components" id="risk-components"></dl>
+        </article>
+
+        <div class="risk-controls">
+          <div class="risk-scale-intro">
+            <h3>Düzeyleri seç</h3>
+            <p>Her bileşen için 1, 2 veya 3 seç. Seçimini alan gözlemine ve senaryo metnine göre yap.</p>
+          </div>
+          <div class="risk-factor-grid">
+            <fieldset class="risk-factor" data-factor="hazard">
+              <legend><span aria-hidden="true">△</span> Tehlike</legend>
+              <p>Olayın zarar verme potansiyeli</p>
+              <div class="risk-scale" role="group" aria-label="Tehlike düzeyi">
+                <button type="button" data-value="1" aria-pressed="false">1<small>Düşük</small></button>
+                <button type="button" data-value="2" aria-pressed="false">2<small>Orta</small></button>
+                <button type="button" data-value="3" aria-pressed="false">3<small>Yüksek</small></button>
+              </div>
+            </fieldset>
+            <fieldset class="risk-factor" data-factor="exposure">
+              <legend><span aria-hidden="true">◎</span> Maruziyet</legend>
+              <p>Tehlike alanındaki kişi ve değerler</p>
+              <div class="risk-scale" role="group" aria-label="Maruziyet düzeyi">
+                <button type="button" data-value="1" aria-pressed="false">1<small>Az</small></button>
+                <button type="button" data-value="2" aria-pressed="false">2<small>Orta</small></button>
+                <button type="button" data-value="3" aria-pressed="false">3<small>Çok</small></button>
+              </div>
+            </fieldset>
+            <fieldset class="risk-factor" data-factor="vulnerability">
+              <legend><span aria-hidden="true">◇</span> Zarar görebilirlik</legend>
+              <p>Zararın büyümesine yol açan koşullar</p>
+              <div class="risk-scale" role="group" aria-label="Zarar görebilirlik düzeyi">
+                <button type="button" data-value="1" aria-pressed="false">1<small>Düşük</small></button>
+                <button type="button" data-value="2" aria-pressed="false">2<small>Orta</small></button>
+                <button type="button" data-value="3" aria-pressed="false">3<small>Yüksek</small></button>
+              </div>
+            </fieldset>
+            <fieldset class="risk-factor" data-factor="capacity">
+              <legend><span aria-hidden="true">⬡</span> Kapasite</legend>
+              <p>Riski azaltan bilgi, araç ve destek</p>
+              <div class="risk-scale" role="group" aria-label="Kapasite düzeyi">
+                <button type="button" data-value="1" aria-pressed="false">1<small>Sınırlı</small></button>
+                <button type="button" data-value="2" aria-pressed="false">2<small>Orta</small></button>
+                <button type="button" data-value="3" aria-pressed="false">3<small>Güçlü</small></button>
+              </div>
+            </fieldset>
+          </div>
+
+          <section class="priority-panel" aria-labelledby="priority-title">
+            <div>
+              <p class="priority-label">Eğitim önceliği</p>
+              <h3 id="priority-title">Dört bileşeni seç</h3>
+              <p id="priority-explanation">Sonuç, hangi koşulların riski büyüttüğünü tartışmak için kullanılacak.</p>
+            </div>
+            <output id="priority-score" aria-label="Hesaplanan eğitim önceliği">—</output>
+          </section>
+
+          <section class="mitigation-panel" aria-labelledby="mitigation-title">
+            <h3 id="mitigation-title">Riski azaltacak eylemi seç</h3>
+            <p>Önce dört bileşeni tamamla; ardından uygulanabilir bir önlem seç.</p>
+            <div class="mitigation-options" id="mitigation-options" role="group" aria-label="Risk azaltma eylemleri"></div>
+            <p class="feedback" id="mitigation-feedback" role="status"></p>
+          </section>
+
+          <div class="risk-actions">
+            <button class="button primary" type="button" id="create-risk-sheet" disabled>Yerel risk eylem kartını oluştur</button>
+            <button class="text-button" type="button" id="reset-risk">Değerlendirmeyi sıfırla</button>
+          </div>
+        </div>
+      </div>
+
+      <article class="risk-action-sheet" id="risk-action-sheet" hidden tabindex="-1" aria-labelledby="risk-sheet-title">
+        <div>
+          <p class="eyebrow">SAFE SIGNAL · YEREL RİSK EYLEM KARTI</p>
+          <h3 id="risk-sheet-title"></h3>
+          <p id="risk-sheet-summary"></p>
+        </div>
+        <dl id="risk-sheet-details"></dl>
+        <div class="risk-sheet-buttons">
+          <button type="button" class="button secondary compact" id="print-risk-sheet">Eylem kartını yazdır</button>
+          <button type="button" class="button primary compact" id="continue-to-signal">Sinyali anla bölümüne geç</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="sinyal" aria-labelledby="method-title">
       <div class="section-heading">
-        <p class="eyebrow">Fiziksel materyal merkezde</p>
+        <p class="eyebrow">2 · SİNYALİ ANLA · FİZİKSEL MATERYAL MERKEZDE</p>
         <h2 id="method-title">Renk tek başına değil, beş ipucu birlikte</h2>
         <p>Her işaret; renk, geometrik biçim, piktogram, kısa fiil ve sesli/yazılı açıklamayla aynı anlamı taşır. Böylece renk görme farklılığı olan, az gören, görmeyen veya okumakta zorlanan öğrenciler; sesli açıklama ve öğretmen/akran eşliğiyle aynı etkinliğe katılabilir.</p>
       </div>
@@ -114,11 +232,12 @@
       </aside>
     </section>
 
-    <section class="section" id="senaryolar" aria-labelledby="scenario-title">
+    <section class="section surface" id="eylem" aria-labelledby="scenario-title">
       <div class="section-heading split-heading">
         <div>
-          <p class="eyebrow">Beş kamu alanı · beş öğrenme senaryosu</p>
+          <p class="eyebrow">3 · EYLEME DÖNÜŞTÜR · BEŞ KAMU ALANI</p>
           <h2 id="scenario-title">Bir alan seç, davranış sırasını kur</h2>
+          <p>Tehlikeyi fark et, riskli davranışı durdur, doğru eylemi uygula ve güvenli durumda kal. Yalnız sırayı değil, seçiminin nedenini de açıkla.</p>
         </div>
         <div class="mode-switch" role="group" aria-label="Uygulama aşaması">
           <button type="button" class="mode-button is-active" data-mode="pre" aria-pressed="true">Ön uygulama</button>
@@ -170,7 +289,7 @@
 
     <section class="section surface" id="qr-lab" aria-labelledby="qr-title">
       <div class="section-heading">
-        <p class="eyebrow">Gerçek, cihaz içinde QR çözümleme</p>
+        <p class="eyebrow">QR DESTEĞİ · CİHAZ İÇİNDE ÇÖZÜMLEME</p>
         <h2 id="qr-title">Eski QR kartını okut, yeni öğrenme senaryosunu aç</h2>
         <p>Afet QR-Dinasyon çalışmasındaki beş gerçek bağlantı, SAFE SIGNAL içinde ilgili eğitim senaryosuna yönlendirilir. Kamera görüntüsü ve yüklediğin QR resmi sunucuya gönderilmez.</p>
       </div>
@@ -216,9 +335,9 @@
     <section class="section" id="kitap" aria-labelledby="book-title">
       <div class="section-heading split-heading">
         <div>
-          <p class="eyebrow">Site içinde erişilebilir, sayfa sayfa deneyim</p>
+          <p class="eyebrow">4 · PAYLAŞ VE UYGULA</p>
           <h2 id="book-title">Etkileşimli SAFE SIGNAL kitabı</h2>
-          <p>Harici hesap, reklam veya veri aktarımı olmadan; sayfa sayfa ilerleyen erişilebilir bir öğrenme kitabı.</p>
+          <p>Riskin dört bileşeninden erişilebilir sinyal diline, doğru eylemden ölçmeye uzanan; harici hesap ve veri aktarımı olmadan çalışan öğrenme kitabı.</p>
         </div>
         <button type="button" class="button secondary" id="print-book">Baskıya hazır görünümü aç</button>
       </div>
@@ -227,7 +346,7 @@
         <article class="book-page" id="book-page" tabindex="-1"></article>
         <div class="book-nav">
           <button type="button" class="button secondary compact" id="book-prev">Önceki sayfa</button>
-          <p><span id="book-page-number">1</span> / <span id="book-page-total">5</span></p>
+          <p><span id="book-page-number">1</span> / <span id="book-page-total">8</span></p>
           <button type="button" class="button primary compact" id="book-next">Sonraki sayfa</button>
         </div>
       </div>
@@ -244,8 +363,8 @@
         <article>
           <span class="download-icon" aria-hidden="true">▤</span>
           <h3>Baskıya hazır çalışma kitabı · A4</h3>
-          <p>18 sayfalık tam paket: etkileşimli kitap, öğretmen uygulama rehberi, isimsiz gözlem formu ve beş kesilebilir kart sayfası.</p>
-          <a class="button primary compact" href="downloads/SAFE_SIGNAL_Baskiya_Hazir_Calisma_Kitabi.pdf" download>18 sayfalık PDF'yi indir</a>
+          <p>20 sayfalık tam paket: riskin dört bileşeni, yerel risk eylem formu, öğretmen rehberi, isimsiz gözlem formu ve beş kesilebilir kart sayfası.</p>
+          <a class="button primary compact" href="downloads/SAFE_SIGNAL_Baskiya_Hazir_Calisma_Kitabi.pdf" download>20 sayfalık PDF'yi indir</a>
           <button type="button" class="text-button print-trigger">Tarayıcıdan yazdır</button>
         </article>
         <article>
@@ -282,9 +401,10 @@
       </div>
       <div class="provenance-grid">
         <p><strong>Korunanlar:</strong> HOLO-VISION takımının Afet QR-Dinasyon çalışmasındaki gerçek QR okuma, beş kamu alanı, mevcut kart ve yönerge görselleri ile önceden kaydedilmiş alan sesleri.</p>
-        <p><strong>Değişenler:</strong> Yön bulma ve donanım gösterimi yerine; afet kaynaklı ikincil riski tanıma, doğru davranışı sıralama, geri bildirim alma ve basılı materyalle uygulama.</p>
+        <p><strong>Değişenler:</strong> Yön bulma ve donanım gösterimi yerine; tehlike, maruziyet, zarar görebilirlik ve kapasiteyi değerlendirme, azaltma eylemi seçme, doğru davranışı sıralama ve basılı materyalle uygulama.</p>
         <p><strong>Kullanılmayanlar:</strong> Arduino, akıllı ayakkabı, renk sensörü, canlı konum, yapay zekâ çevre analizi, rastgele ziyaretçi/tarama sayıları ve API anahtarı toplama.</p>
         <p><strong>Gizlilik:</strong> Site hesap açtırmaz, analitik çalıştırmaz, konum istemez. QR görüntüsü tarayıcı içinde işlenir; sonuçlar yalnız açık oturumda tutulur.</p>
+        <p><strong>Öğrenme omurgası:</strong> KÜRE’deki “Afet Risk Değerlendirme Yöntemleri” yazısının risk bileşenleri ile “Renklerden Dirence” yazısının çok kanallı ve kapsayıcı tasarım ilkesi, SAFE SIGNAL için yeni etkinliklere dönüştürülmüştür.</p>
       </div>
       <p class="disclaimer"><strong>Güvenlik notu:</strong> Bu eğitim materyali resmî afet uyarılarının, kurum tahliye planlarının ve yetkili personel talimatlarının yerini tutmaz. Gerçek bir olayda AFAD ve ilgili kurumların güncel yönlendirmeleri izlenmelidir.</p>
     </section>

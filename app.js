@@ -83,6 +83,154 @@ const SCENARIOS = {
   }
 };
 
+const RISK_MODELS = {
+  durak: {
+    components: {
+      hazard: "Deprem ve artçı sarsıntı sonrasında çatlamış cam ile eğilmiş durak elemanları.",
+      exposure: "Yolcular, yayalar, çocuklar, yaşlılar ve erişilebilir yönlendirmeye ihtiyaç duyan kişiler.",
+      vulnerability: "Kalabalık bekleme alanı, taşıt yoluna yakınlık ve tek kanallı yönlendirme.",
+      capacity: "Açık güvenli alan, görevli bildirimi ve renk-biçim-ses destekli alternatif bekleme işareti."
+    },
+    actions: [
+      {
+        label: "Hasarlı alanı sınırla; erişilebilir alternatif bekleme noktasını işaretle ve yetkiliye bildir.",
+        explanation: "Maruziyeti ve zarar görebilirliği azaltırken yönlendirme kapasitesini güçlendirir.",
+        effect: { exposure: -1, vulnerability: -1, capacity: 1 },
+        recommended: true
+      },
+      {
+        label: "Yalnız QR etiketi yerleştir; fiziksel işaret ve görevli desteği ekleme.",
+        explanation: "QR bazı kullanıcılara bilgi sağlar; ancak telefon, internet veya görsel erişim olmadığında tek başına yeterli değildir.",
+        effect: { capacity: 0 },
+        recommended: false
+      },
+      {
+        label: "Hasar küçük görünüyorsa alanı kullanmaya devam et.",
+        explanation: "Görsel tahmin güvenli değerlendirme yerine geçmez ve maruziyeti azaltmaz.",
+        effect: {},
+        recommended: false
+      }
+    ],
+    check: "Alternatif bekleme noktası, telefonu olmayan ve görsel işareti okuyamayan bir kişi tarafından da bulunabiliyor mu?"
+  },
+  hastane: {
+    components: {
+      hazard: "Deprem sonrası düşen parçalar, devrilen ekipman ve kullanıma kapatılmış koridor.",
+      exposure: "Hastalar, refakatçiler, sağlık çalışanları ve hareket kısıtlılığı bulunan kişiler.",
+      vulnerability: "Acil hareket ihtiyacı, yoğunluk, asansöre yönelme ve karmaşık koridor düzeni.",
+      capacity: "Sağlık personeli, bariyerler, açık alternatif koridor ve çok kanallı yönlendirme."
+    },
+    actions: [
+      {
+        label: "Hasarlı geçidi kapat; erişilebilir alternatif koridoru piktogram, ses ve görevli desteğiyle belirt.",
+        explanation: "Tehlikeli alana girişi azaltır ve farklı gereksinimleri olan kullanıcıların güvenli yönlendirmeye erişimini artırır.",
+        effect: { exposure: -1, vulnerability: -1, capacity: 1 },
+        recommended: true
+      },
+      {
+        label: "Yalnız zemine renkli bir ok çiz.",
+        explanation: "Renkli ok görmeyen, rengi ayırt edemeyen veya zemini takip edemeyen kullanıcılar için yeterli değildir.",
+        effect: { capacity: 0 },
+        recommended: false
+      },
+      {
+        label: "Geçişi açmak için devrilen ekipmanı kullanıcıların kaldırmasını iste.",
+        explanation: "Hasarlı alanda uzman olmayan müdahaleyi artırır.",
+        effect: { vulnerability: 1 },
+        recommended: false
+      }
+    ],
+    check: "Alternatif koridor; sedye, tekerlekli sandalye ve görme yetersizliği bulunan kullanıcılar için sınandı mı?"
+  },
+  okul: {
+    components: {
+      hazard: "Artçı sarsıntı, devrilen dolaplar ve düşebilecek atölye malzemeleri.",
+      exposure: "Öğrenciler, öğretmenler, ziyaretçiler ve destek gereksinimi bulunan okul kullanıcıları.",
+      vulnerability: "Eşya almak için geri dönme, sabitlenmemiş malzeme ve kapanmış geçişler.",
+      capacity: "Toplanma planı, öğretmen rehberliği, yoklama ve önceden uygulanmış erişilebilir eğitim."
+    },
+    actions: [
+      {
+        label: "Yapısal olmayan tehlikeleri azalt; kontrollü yeniden giriş ve erişilebilir toplanma eğitimini uygula.",
+        explanation: "Afet öncesi zarar görebilirliği azaltır, afet sonrasında güvenli davranış kapasitesini artırır.",
+        effect: { vulnerability: -1, capacity: 1 },
+        recommended: true
+      },
+      {
+        label: "Yalnız toplanma alanının QR bağlantısını paylaş.",
+        explanation: "Öğrenci davranışı prova edilmezse bağlantıyı bilmek doğru ilk eylemi garanti etmez.",
+        effect: { capacity: 0 },
+        recommended: false
+      },
+      {
+        label: "Artçı sarsıntı bitince öğrencilerin eşyalarını sırayla almasına izin ver.",
+        explanation: "Yetkili hasar değerlendirmesi olmadan yeniden giriş güvenli değildir.",
+        effect: { exposure: 1 },
+        recommended: false
+      }
+    ],
+    check: "Toplanma ve geri dönmeme davranışı, renk ipucu olmadan yeni bir senaryoda uygulanabiliyor mu?"
+  },
+  park: {
+    components: {
+      hazard: "Şiddetli yağış sonrasında alt bölümde ani su yükselmesi ve kapanan geçiş.",
+      exposure: "Park kullanıcıları, çocuklar, bisikletliler ve hareket/duyu desteğine ihtiyaç duyan kişiler.",
+      vulnerability: "Çukur alan, alışılmış kısa yola yönelme ve su derinliğinin yanlış değerlendirilmesi.",
+      capacity: "Yüksek güvenli rota, fiziksel bariyer, erişilebilir uyarı ve resmî duyuru."
+    },
+    actions: [
+      {
+        label: "Suya girişi fiziksel olarak sınırla; yüksek güvenli rotayı biçim, metin ve sesle işaretle.",
+        explanation: "Suya maruziyeti azaltır ve güvenli rotayı farklı duyusal kanallarla anlaşılır kılar.",
+        effect: { exposure: -1, vulnerability: -1, capacity: 1 },
+        recommended: true
+      },
+      {
+        label: "Yalnız sosyal medyada uyarı yayımla.",
+        explanation: "Alanda bulunan ve çevrim içi olmayan kişilere ulaşmayabilir.",
+        effect: { capacity: 0 },
+        recommended: false
+      },
+      {
+        label: "Su sığ görünüyorsa alışılmış geçişi açık bırak.",
+        explanation: "Suyun hızı, derinliği ve zemindeki tehlikeler gözle güvenilir biçimde değerlendirilemez.",
+        effect: {},
+        recommended: false
+      }
+    ],
+    check: "Yüksek güvenli rota, yağış altında ve düşük görüş koşulunda da anlaşılabiliyor mu?"
+  },
+  ticari: {
+    components: {
+      hazard: "Deprem sonrası duman, kırık cam, devrilmiş raf ve kapanan geçiş.",
+      exposure: "Müşteriler, çalışanlar, çocuklar, yaşlılar ve engelli kullanıcılar.",
+      vulnerability: "Kalabalıkta yanlış yönelme, asansör kullanma isteği ve eşya için geri dönme.",
+      capacity: "Görevli yönlendirmesi, kullanılabilir çıkışlar, erişilebilir alarm ve açık toplanma alanı."
+    },
+    actions: [
+      {
+        label: "Kullanılabilir çıkışı çok kanallı işaretle; kapalı geçidi sınırla ve görevli yönlendirmesini prova et.",
+        explanation: "Yanlış yönelmeyi azaltır ve farklı kullanıcıların güvenli çıkış bilgisine erişimini güçlendirir.",
+        effect: { exposure: -1, vulnerability: -1, capacity: 1 },
+        recommended: true
+      },
+      {
+        label: "Yalnız tavandaki renkli yön levhalarını kullan.",
+        explanation: "Duman, kalabalık veya görme farklılığı durumunda yalnız görsel ve renkli işaret yeterli olmayabilir.",
+        effect: { capacity: 0 },
+        recommended: false
+      },
+      {
+        label: "Kalabalığın çoğunluğunu izleyerek çıkışa yönel.",
+        explanation: "Kalabalığın seçimi güvenli rotayı doğrulamaz; görevli ve güncel işaret izlenmelidir.",
+        effect: {},
+        recommended: false
+      }
+    ],
+    check: "Alarm ve çıkış bilgisi; işitme veya görme yetersizliği bulunan kullanıcılar tarafından da algılanabiliyor mu?"
+  }
+};
+
 const PAYLOAD_MAP = new Map([
   ["https://scanqr.to/bb21e661", "durak"],
   ["https://scanqr.to/a09a589f", "hastane"],
@@ -108,35 +256,56 @@ const PAYLOAD_MAP = new Map([
 
 const BOOK_PAGES = [
   {
-    kicker: "Bölüm 1 · Başlangıç",
-    title: "Afet değil, riski azaltan davranış öğrenilir",
-    text: "Deprem, sel, yangın veya fırtına sonrasında asıl zarar; hasarlı kabloya dokunmak, kapalı geçide girmek ya da dumanlı alana dönmek gibi ikincil risklerle büyüyebilir.",
-    items: ["Tehlikeyi çevredeki değişimden fark et.", "Kendini tehlikeye atmadan uzaklaş.", "Yetkili kişiye doğru ve kısa bilgi ver."],
-    question: "Düşün: Okulunda veya yakınındaki bir kamu alanında afet sonrasında hangi ikincil risk oluşabilir?"
+    kicker: "Bölüm 1 · Riski tanı",
+    title: "Afet ile risk aynı şey değildir",
+    text: "Bir tehlike; insanlar, yapılar ve hizmetlerle karşılaştığında, zarar görebilirlik yüksek ve kapasite yetersiz olduğunda kayıp riski büyür. SAFE SIGNAL geleceği tahmin etmez; riski oluşturan koşulları tartışmayı öğretir.",
+    items: ["Tehlikeyi adlandır.", "Kimlerin ve nelerin maruz kaldığını belirle.", "Zararı büyüten koşulları bul.", "Riski azaltan kapasiteyi görünür kıl."],
+    question: "Düşün: Aynı deprem tehlikesi iki farklı kamu alanında neden farklı sonuçlar doğurabilir?"
   },
   {
-    kicker: "Bölüm 2 · Ortak dil",
+    kicker: "Bölüm 2 · Dört bileşen",
+    title: "Tehlike ve maruziyeti ayır",
+    text: "Tehlike zarar verme potansiyelidir. Maruziyet ise tehlike alanında bulunan insanlar, yapılar, hizmetler ve çevresel değerlerdir. Bu ikisini birbirine karıştırmadan gözlemlemek doğru soruyu kurmayı kolaylaştırır.",
+    items: ["Tehlike: Ne olabilir?", "Maruziyet: Kim veya ne etkilenebilir?", "Mekânı ve zamanı dikkate al.", "Varsayımı gözlem ve güvenilir kaynakla ayır."],
+    question: "Seçtiğin kamu alanında bir tehlike ve en az üç maruz unsur yaz."
+  },
+  {
+    kicker: "Bölüm 3 · Dört bileşen",
+    title: "Zarar görebilirlik ve kapasiteyi birlikte düşün",
+    text: "Zarar görebilirlik kaybı büyüten koşulları; kapasite ise riski azaltan bilgi, beceri, araç, plan ve dayanışmayı anlatır. Güçlü kapasite, aynı tehlike karşısında daha güvenli kararlar alınmasını destekler.",
+    items: ["Fiziksel engelleri belirle.", "Bilgi ve iletişim engellerini belirle.", "Mevcut plan ve insan desteğini bul.", "Kapasiteyi herkes için erişilebilir hâle getir."],
+    question: "Aynı alanda bir zarar görebilirlik ve onu azaltabilecek bir kapasite eşleştir."
+  },
+  {
+    kicker: "Bölüm 4 · Sinyali anla",
     title: "Renk + biçim + desen + fiil + ses",
     text: "SAFE SIGNAL işaretleri yalnız renge dayanmaz. Her aşama, farklı duyularla aynı anlamı verecek biçimde birden fazla ipucuyla sunulur.",
     items: ["Sarı üçgen ve çizgili doku: FARK ET", "Kırmızı çember ve çapraz doku: DUR", "Mavi daire ve noktalı doku: UYGULA", "Yeşil kare ve ızgara doku: GÜVENDE KAL"],
     question: "Gözlerini kapatarak yalnız kabartmalı biçimleri ayırt etmeyi dene. Hangi ek ipucu sana yardımcı oldu?"
   },
   {
-    kicker: "Bölüm 3 · Kamu alanı",
+    kicker: "Bölüm 5 · Kamu alanı",
     title: "Her senaryoda aynı dört soru",
     text: "Alan değişse bile karar verme yapısı değişmez. Kartlar ve QR içeriği öğrenciyi tek bir doğru cevabı ezberlemeye değil, aynı düşünme döngüsünü yeni durumlara uygulamaya çağırır.",
     items: ["Ne değişti ve tehlike nedir?", "Neye yaklaşmamalı veya dokunmamalıyım?", "Kime, neyi bildirmeliyim?", "Nerede ve hangi talimatı beklemeliyim?"],
     question: "Bu dört soruyu otobüs durağı, hastane, okul, park ve ticari alan için ayrı ayrı yanıtla."
   },
   {
-    kicker: "Bölüm 4 · Akran etkinliği",
+    kicker: "Bölüm 6 · Akran etkinliği",
     title: "Anla, geri anlat, birlikte doğrula",
     text: "Bir öğrenci senaryo kartını okur veya dinler; diğeri davranış kartlarını sıralar. Sonra roller değişir ve her öğrenci seçiminin nedenini kendi cümlesiyle açıklar.",
     items: ["Senaryo kartını seç.", "Dört davranış kartını sırala.", "Mesajı kendi cümlenle geri anlat.", "Akranınla kontrol et; gerekçeni yaz veya seslendir."],
     question: "Yalnız doğru sırayı değil, nedenini açıklayabildin mi? Akranın farklı bir risk fark etti mi?"
   },
   {
-    kicker: "Bölüm 5 · Değerlendirme",
+    kicker: "Bölüm 7 · Riski azalt",
+    title: "Önlem seç, değişimi yeniden değerlendir",
+    text: "İyi bir eylem yalnız bir işaret eklemekle kalmaz; maruziyeti veya zarar görebilirliği azaltır ya da kapasiteyi güçlendirir. Seçtiğin önlemin kimler için işe yaradığını ve nasıl doğrulanacağını açıkla.",
+    items: ["Uygulanabilir bir önlem seç.", "Hangi risk bileşenini değiştirdiğini belirt.", "Erişilebilirlik engellerini kontrol et.", "Aynı ölçekle yeniden değerlendir."],
+    question: "Seçtiğin önlem riski hangi yolla azaltıyor? Etkisini hangi gözlemle doğrulayabilirsin?"
+  },
+  {
+    kicker: "Bölüm 8 · Değerlendirme",
     title: "Teknoloji sonucu değil, davranış değişimini ölç",
     text: "Başarı; QR kodun açılmasıyla değil, öğrencinin ilk güvenli davranışı doğru seçmesi, tehlikeli müdahaleden kaçınması ve yetkili bildirimini doğru kurmasıyla değerlendirilir.",
     items: ["Ön uygulamada ilk davranışı kaydet.", "Öğrenme etkinliğini uygula.", "Yeni senaryoyla son uygulama yap.", "İsimsiz sonuçları karşılaştır; gerçek veriyi olduğu gibi raporla."],
@@ -150,6 +319,9 @@ const state = {
   selected: [],
   choiceOrder: [],
   bookIndex: 0,
+  riskScenarioKey: "durak",
+  riskFactors: { hazard: null, exposure: null, vulnerability: null, capacity: null },
+  mitigationIndex: null,
   stream: null,
   animationFrame: null
 };
@@ -220,6 +392,43 @@ function createTabs() {
   });
 }
 
+function createRiskTabs() {
+  const tabs = $("#risk-area-tabs");
+  tabs.innerHTML = "";
+  Object.entries(SCENARIOS).forEach(([key, scenario], index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "risk-area-tab";
+    button.id = `risk-tab-${key}`;
+    button.setAttribute("role", "tab");
+    button.setAttribute("aria-controls", "risk-panel");
+    button.setAttribute("aria-selected", key === state.scenarioKey ? "true" : "false");
+    button.tabIndex = key === state.scenarioKey ? 0 : -1;
+    button.dataset.scenario = key;
+    button.innerHTML = `<span aria-hidden="true">${scenario.icon}</span><span>${scenario.label}</span>`;
+    button.addEventListener("click", () => {
+      selectScenario(key);
+      $("#risk-scene-title").focus();
+    });
+    button.addEventListener("keydown", event => handleRiskTabKeys(event, index));
+    tabs.appendChild(button);
+  });
+}
+
+function handleRiskTabKeys(event, index) {
+  const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
+  if (!keys.includes(event.key)) return;
+  event.preventDefault();
+  const scenarioKeys = Object.keys(SCENARIOS);
+  let nextIndex = index;
+  if (event.key === "ArrowRight") nextIndex = (index + 1) % scenarioKeys.length;
+  if (event.key === "ArrowLeft") nextIndex = (index - 1 + scenarioKeys.length) % scenarioKeys.length;
+  if (event.key === "Home") nextIndex = 0;
+  if (event.key === "End") nextIndex = scenarioKeys.length - 1;
+  selectScenario(scenarioKeys[nextIndex]);
+  $(`#risk-tab-${scenarioKeys[nextIndex]}`).focus();
+}
+
 function handleTabKeys(event, index) {
   const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
   if (!keys.includes(event.key)) return;
@@ -246,6 +455,11 @@ function selectScenario(key, options = {}) {
     tab.setAttribute("aria-selected", isActive ? "true" : "false");
     tab.tabIndex = isActive ? 0 : -1;
   });
+  $$(".risk-area-tab").forEach(tab => {
+    const isActive = tab.dataset.scenario === key;
+    tab.setAttribute("aria-selected", isActive ? "true" : "false");
+    tab.tabIndex = isActive ? 0 : -1;
+  });
 
   $("#scenario-location").textContent = scenario.location;
   $("#scenario-name").textContent = scenario.name;
@@ -255,15 +469,205 @@ function selectScenario(key, options = {}) {
   $("#scenario-audio").src = scenario.audio;
   $("#scenario-panel").setAttribute("aria-labelledby", `tab-${key}`);
   renderSequence();
+  renderRiskArea();
 
   if (options.fromScan) {
-    $("#senaryolar").scrollIntoView({ behavior: document.body.classList.contains("reduce-motion") ? "auto" : "smooth", block: "start" });
+    $("#eylem").scrollIntoView({ behavior: document.body.classList.contains("reduce-motion") ? "auto" : "smooth", block: "start" });
     window.setTimeout(() => {
       const heading = $("#scenario-name");
       heading.tabIndex = -1;
       heading.focus();
     }, 250);
   }
+}
+
+function resetRiskAssessment(options = {}) {
+  state.riskFactors = { hazard: null, exposure: null, vulnerability: null, capacity: null };
+  state.mitigationIndex = null;
+  $$(".risk-scale button").forEach(button => {
+    button.classList.remove("is-selected");
+    button.setAttribute("aria-pressed", "false");
+  });
+  $("#priority-score").textContent = "—";
+  $("#priority-title").textContent = "Dört bileşeni seç";
+  $("#priority-explanation").textContent = "Sonuç, hangi koşulların riski büyüttüğünü tartışmak için kullanılacak.";
+  $("#mitigation-feedback").textContent = "";
+  $("#mitigation-feedback").className = "feedback";
+  $("#create-risk-sheet").disabled = true;
+  $("#risk-action-sheet").hidden = true;
+  if (!options.silent) announce("Risk değerlendirmesi sıfırlandı.");
+}
+
+function riskScore(factors) {
+  const { hazard, exposure, vulnerability, capacity } = factors;
+  if (![hazard, exposure, vulnerability, capacity].every(Number.isFinite)) return null;
+  return (hazard * exposure * vulnerability) / capacity;
+}
+
+function priorityLevel(score) {
+  if (score >= 12) return {
+    name: "Yüksek öğrenme önceliği",
+    className: "high",
+    explanation: "Birden fazla koşul riski büyütüyor. Önce maruziyeti ve zarar görebilirliği azaltan, ardından kapasiteyi güçlendiren eylemleri tartış."
+  };
+  if (score >= 5) return {
+    name: "Orta öğrenme önceliği",
+    className: "medium",
+    explanation: "Risk bileşenlerinden en az biri belirgin. Seçilecek önlemin hangi bileşeni değiştirdiğini açıkla."
+  };
+  return {
+    name: "İzleme ve geliştirme önceliği",
+    className: "low",
+    explanation: "Mevcut kapasite riski sınırlıyor olabilir. Yine de erişilebilirlik ve yeni koşullar için önlemleri sınamaya devam et."
+  };
+}
+
+function adjustedFactors(action) {
+  const result = { ...state.riskFactors };
+  Object.entries(action.effect || {}).forEach(([factor, change]) => {
+    result[factor] = Math.max(1, Math.min(3, result[factor] + change));
+  });
+  return result;
+}
+
+function renderRiskArea() {
+  const key = state.scenarioKey;
+  const scenario = SCENARIOS[key];
+  const model = RISK_MODELS[key];
+  if (!scenario || !model) return;
+
+  if (state.riskScenarioKey !== key) {
+    state.riskScenarioKey = key;
+    resetRiskAssessment({ silent: true });
+  }
+
+  const title = $("#risk-scene-title");
+  title.tabIndex = -1;
+  title.textContent = scenario.name;
+  $("#risk-scene-location").textContent = scenario.location;
+  $("#risk-scene-prompt").textContent = scenario.prompt;
+  $("#risk-scene-image").src = scenario.image;
+  $("#risk-scene-image").alt = `${scenario.label} için önceki projede hazırlanmış alan kartı; risk bileşenlerini inceleme görseli`;
+  $("#risk-panel").setAttribute("aria-labelledby", `risk-tab-${key}`);
+
+  const labels = {
+    hazard: "Tehlike",
+    exposure: "Maruziyet",
+    vulnerability: "Zarar görebilirlik",
+    capacity: "Kapasite"
+  };
+  $("#risk-components").innerHTML = Object.entries(model.components)
+    .map(([keyName, value]) => `<div><dt>${labels[keyName]}</dt><dd>${value}</dd></div>`)
+    .join("");
+
+  const factorsComplete = Object.values(state.riskFactors).every(Number.isFinite);
+  const options = $("#mitigation-options");
+  options.innerHTML = "";
+  model.actions.forEach((action, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "mitigation-option";
+    button.disabled = !factorsComplete;
+    button.dataset.index = String(index);
+    button.setAttribute("aria-pressed", state.mitigationIndex === index ? "true" : "false");
+    button.innerHTML = `<span>${String.fromCharCode(65 + index)}</span>${action.label}`;
+    button.addEventListener("click", () => selectMitigation(index));
+    options.appendChild(button);
+  });
+}
+
+function updateRiskAssessment() {
+  const score = riskScore(state.riskFactors);
+  if (score === null) {
+    $("#priority-score").textContent = "—";
+    $("#priority-title").textContent = "Dört bileşeni seç";
+    $("#priority-explanation").textContent = "Sonuç, hangi koşulların riski büyüttüğünü tartışmak için kullanılacak.";
+    state.mitigationIndex = null;
+    renderRiskArea();
+    return;
+  }
+  const level = priorityLevel(score);
+  const panel = $(".priority-panel");
+  panel.dataset.level = level.className;
+  $("#priority-score").textContent = score.toFixed(1);
+  $("#priority-title").textContent = level.name;
+  $("#priority-explanation").textContent = level.explanation;
+  renderRiskArea();
+  announce(`${level.name}. Eğitim önceliği değeri ${score.toFixed(1)}.`);
+}
+
+function chooseRiskFactor(button) {
+  const fieldset = button.closest(".risk-factor");
+  const factor = fieldset.dataset.factor;
+  const value = Number(button.dataset.value);
+  state.riskFactors[factor] = value;
+  $$(".risk-scale button", fieldset).forEach(option => {
+    const selected = option === button;
+    option.classList.toggle("is-selected", selected);
+    option.setAttribute("aria-pressed", selected ? "true" : "false");
+  });
+  state.mitigationIndex = null;
+  $("#mitigation-feedback").textContent = "";
+  $("#create-risk-sheet").disabled = true;
+  $("#risk-action-sheet").hidden = true;
+  updateRiskAssessment();
+}
+
+function selectMitigation(index) {
+  const model = RISK_MODELS[state.scenarioKey];
+  const action = model.actions[index];
+  if (!action) return;
+  state.mitigationIndex = index;
+  $$(".mitigation-option").forEach((button, buttonIndex) => {
+    button.setAttribute("aria-pressed", buttonIndex === index ? "true" : "false");
+  });
+  const before = riskScore(state.riskFactors);
+  const after = riskScore(adjustedFactors(action));
+  const feedback = $("#mitigation-feedback");
+  feedback.textContent = action.recommended
+    ? `${action.explanation} Eğitim modelinde öncelik ${before.toFixed(1)} değerinden ${after.toFixed(1)} değerine iner.`
+    : `${action.explanation} Bu seçim tek başına yeterli bir risk azaltma eylemi değildir.`;
+  feedback.className = `feedback ${action.recommended ? "success" : "error"}`;
+  $("#create-risk-sheet").disabled = false;
+  announce(feedback.textContent);
+}
+
+function createRiskActionSheet() {
+  const scenario = SCENARIOS[state.scenarioKey];
+  const model = RISK_MODELS[state.scenarioKey];
+  const action = model.actions[state.mitigationIndex];
+  if (!action) return;
+  const before = riskScore(state.riskFactors);
+  const after = riskScore(adjustedFactors(action));
+  const levelNames = { 1: "1 · düşük/sınırlı", 2: "2 · orta", 3: "3 · yüksek/güçlü" };
+  $("#risk-sheet-title").textContent = `${scenario.label}: ${scenario.name}`;
+  $("#risk-sheet-summary").textContent = action.recommended
+    ? "Seçilen eylem, risk bileşenlerini değiştiren uygulanabilir bir azaltma önerisidir."
+    : "Seçilen eylem tek başına yeterli değildir; kartı akranınla inceleyip daha kapsayıcı bir önlem geliştir.";
+  const rows = [
+    ["Tehlike", levelNames[state.riskFactors.hazard]],
+    ["Maruziyet", levelNames[state.riskFactors.exposure]],
+    ["Zarar görebilirlik", levelNames[state.riskFactors.vulnerability]],
+    ["Kapasite", levelNames[state.riskFactors.capacity]],
+    ["Eğitim önceliği", `${before.toFixed(1)} → eylem sonrası model ${after.toFixed(1)}`],
+    ["Seçilen eylem", action.label],
+    ["Doğrulama sorusu", model.check]
+  ];
+  $("#risk-sheet-details").innerHTML = rows.map(([term, value]) => `<div><dt>${term}</dt><dd>${value}</dd></div>`).join("");
+  const sheet = $("#risk-action-sheet");
+  sheet.hidden = false;
+  sheet.focus();
+  announce("Yerel risk eylem kartı oluşturuldu.");
+}
+
+function printRiskSheet() {
+  document.body.classList.add("print-risk-only");
+  const cleanup = () => {
+    document.body.classList.remove("print-risk-only");
+    window.removeEventListener("afterprint", cleanup);
+  };
+  window.addEventListener("afterprint", cleanup);
+  window.setTimeout(() => window.print(), 80);
 }
 
 function setMode(mode) {
@@ -599,6 +1003,15 @@ function initMenu() {
 }
 
 function initEvents() {
+  $$(".risk-scale button").forEach(button => button.addEventListener("click", () => chooseRiskFactor(button)));
+  $("#reset-risk").addEventListener("click", () => resetRiskAssessment());
+  $("#create-risk-sheet").addEventListener("click", createRiskActionSheet);
+  $("#print-risk-sheet").addEventListener("click", printRiskSheet);
+  $("#continue-to-signal").addEventListener("click", () => {
+    $("#sinyal").scrollIntoView({ behavior: document.body.classList.contains("reduce-motion") ? "auto" : "smooth", block: "start" });
+    $("#method-title").tabIndex = -1;
+    $("#method-title").focus({ preventScroll: true });
+  });
   $$(".mode-button").forEach(button => button.addEventListener("click", () => setMode(button.dataset.mode)));
   $("#reset-sequence").addEventListener("click", resetSequence);
   $("#check-sequence").addEventListener("click", checkSequence);
@@ -637,6 +1050,7 @@ function initServiceWorker() {
 function init() {
   initAccessibilityControls();
   initMenu();
+  createRiskTabs();
   createTabs();
   selectScenario(state.scenarioKey);
   createPrintableBook();

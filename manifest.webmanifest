@@ -1,7 +1,7 @@
 {
   "name": "SAFE SIGNAL Erişilebilir Afet Eğitimi",
   "short_name": "SAFE SIGNAL",
-  "description": "Fiziksel afet eğitim materyalini QR destekli etkileşimlerle pekiştiren erişilebilir web uygulaması.",
+  "description": "Kamu alanlarında riski tanımayı, erişilebilir sinyali anlamayı ve doğru davranışı uygulamayı fiziksel materyal ve QR destekli etkileşimlerle öğreten web uygulaması.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",

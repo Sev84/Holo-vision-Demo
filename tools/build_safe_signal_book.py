@@ -198,7 +198,7 @@ def footer(c: canvas.Canvas, page: int) -> None:
     c.line(18 * mm, 14 * mm, W - 18 * mm, 14 * mm)
     c.setFont("SafeSans", 7)
     c.setFillColor(MUTED)
-    c.drawString(18 * mm, 9 * mm, "SAFE SIGNAL - eğitim materyali / sürüm 1.0")
+    c.drawString(18 * mm, 9 * mm, "SAFE SIGNAL - eğitim materyali / sürüm 2.0")
     c.drawRightString(W - 18 * mm, 9 * mm, str(page))
 
 
@@ -285,7 +285,7 @@ def cover(c: canvas.Canvas, page: int) -> None:
     c.drawString(18 * mm, H - 54 * mm, "SAFE SIGNAL")
     c.setFont("SafeSans-Bold", 16)
     c.drawString(18 * mm, H - 66 * mm, "Kamusal Alanlarda Afet Riskini")
-    c.drawString(18 * mm, H - 75 * mm, "Fark Et - Doğru Davran - Doğrula")
+    c.drawString(18 * mm, H - 75 * mm, "Tanı - Sinyali Anla - Eyleme Geç")
     c.setFillColor(PAPER)
     c.roundRect(18 * mm, 44 * mm, W - 36 * mm, 68 * mm, 5 * mm, fill=1, stroke=0)
     c.setFillColor(INK)
@@ -293,8 +293,8 @@ def cover(c: canvas.Canvas, page: int) -> None:
     c.drawString(26 * mm, 98 * mm, "Etkileşimli ve baskıya hazır çalışma kitabı")
     para(
         c,
-        "Beş kamusal alan senaryosu, fiziksel davranış kartları, QR destekli sesli metin, "
-        "akran doğrulama ve öğretmen gözlem formu. Web ve QR destekleyicidir; tüm etkinlikler "
+        "Riskin dört bileşeni, beş kamusal alan senaryosu, fiziksel davranış kartları, QR destekli sesli metin, "
+        "yerel risk eylem formu, akran doğrulama ve öğretmen gözlem formu. Web ve QR destekleyicidir; tüm etkinlikler "
         "telefon veya internet olmadan da uygulanabilir.",
         26 * mm,
         88 * mm,
@@ -312,10 +312,10 @@ def intro_page(c: canvas.Canvas, page: int) -> None:
     page_title(c, "Bu materyal ne öğretir?", "BAŞLANGIÇ", page)
     y = H - 48 * mm
     blocks = [
-        ("1. Tehlikeyi tanı", "Öğrenci afet sonrası oluşabilecek ikincil riski açık biçimde adlandırır."),
-        ("2. Riskli davranıştan kaçın", "Yalnız ne yapılacağını değil, hangi davranışın zararı büyüteceğini de açıklar."),
-        ("3. Güvenli eylemi uygula", "Dört fiziksel kartı sıralar, kararını kendi cümlesiyle geri anlatır."),
-        ("4. Akranıyla doğrula", "Bir arkadaş kontrol listesiyle sırayı ve gerekçeyi doğrular."),
+        ("1. Riski tanı", "Tehlike, maruziyet, zarar görebilirlik ve kapasiteyi birbirinden ayırır."),
+        ("2. Sinyali anla", "Renk, biçim, piktogram, metin, ses ve dokunsal ipucunu birlikte kullanır."),
+        ("3. Eyleme dönüştür", "Dört fiziksel kartı sıralar, kararını kendi cümlesiyle geri anlatır."),
+        ("4. Paylaş ve uygula", "Yerel risk eylem kartını tamamlar; akranıyla doğrular ve yeni duruma aktarır."),
     ]
     for i, (title, body) in enumerate(blocks):
         x = 18 * mm + (i % 2) * 88 * mm
@@ -350,6 +350,94 @@ def intro_page(c: canvas.Canvas, page: int) -> None:
         W - 48 * mm,
         SMALL,
     )
+    c.showPage()
+
+
+def risk_model_page(c: canvas.Canvas, page: int) -> None:
+    page_title(c, "Riskin dört bileşeni", "RİSKİ TANI", page)
+    cards = [
+        ("TEHLİKE", "Ne zarar verebilir?", "Deprem, artçı sarsıntı, şiddetli yağış, duman veya düşen parça."),
+        ("MARUZİYET", "Kim ve ne etkilenebilir?", "İnsanlar, yapılar, ulaşım, sağlık ve eğitim hizmetleri."),
+        ("ZARAR GÖREBİLİRLİK", "Zararı ne büyütür?", "Kalabalık, sabitlenmemiş eşya, kapalı geçiş veya erişilemeyen bilgi."),
+        ("KAPASİTE", "Riski ne azaltır?", "Bilgi, plan, erişilebilir işaret, görevli desteği ve güvenli alan."),
+    ]
+    positions = [
+        (18 * mm, H - 104 * mm),
+        (108 * mm, H - 104 * mm),
+        (18 * mm, H - 173 * mm),
+        (108 * mm, H - 173 * mm),
+    ]
+    palette = [YELLOW, BLUE, RED, GREEN]
+    for (title, question, example), (x, y), color in zip(cards, positions, palette):
+        c.setFillColor(WHITE)
+        c.setStrokeColor(color)
+        c.setLineWidth(2)
+        c.roundRect(x, y, 84 * mm, 57 * mm, 4 * mm, fill=1, stroke=1)
+        c.setFillColor(color)
+        c.roundRect(x + 5 * mm, y + 42 * mm, 74 * mm, 9 * mm, 3 * mm, fill=1, stroke=0)
+        c.setFillColor(INK if color == YELLOW else WHITE)
+        c.setFont("SafeSans-Bold", 8.5)
+        c.drawCentredString(x + 42 * mm, y + 45 * mm, title)
+        c.setFillColor(INK)
+        c.setFont("SafeSans-Bold", 10)
+        c.drawString(x + 6 * mm, y + 33 * mm, question)
+        para(c, example, x + 6 * mm, y + 27 * mm, 72 * mm, SMALL)
+
+    c.setFillColor(PALE)
+    c.roundRect(18 * mm, 56 * mm, W - 36 * mm, 48 * mm, 4 * mm, fill=1, stroke=0)
+    c.setFillColor(INK)
+    c.setFont("SafeSans-Bold", 11)
+    c.drawString(24 * mm, 93 * mm, "Basitleştirilmiş sınıf içi düşünme modeli")
+    para(
+        c,
+        "<b>Eğitim önceliği = (tehlike x maruziyet x zarar görebilirlik) / kapasite</b><br/>"
+        "Her bileşen 1-3 arasında tartışılır. Sonuç yalnız karşılaştırma ve gerekçelendirme içindir; "
+        "resmî risk hesabı, güvenlik değerlendirmesi veya afet tahmini değildir.",
+        24 * mm,
+        86 * mm,
+        W - 48 * mm,
+        BODY,
+    )
+    c.showPage()
+
+
+def risk_action_form_page(c: canvas.Canvas, page: int) -> None:
+    page_title(c, "Yerel risk eylem kartı", "RİSK EYLEM FORMU", page)
+    c.setFillColor(INK)
+    c.setFont("SafeSans", 9)
+    c.drawString(18 * mm, H - 48 * mm, "Kamu alanı / senaryo: _________________________________________________")
+    c.drawString(18 * mm, H - 59 * mm, "Gözlem tarihi: ____________________   Grup kodu: ____________________")
+
+    fields = [
+        ("TEHLİKE", "Ne zarar verebilir?"),
+        ("MARUZİYET", "Kimler veya neler etkilenebilir?"),
+        ("ZARAR GÖREBİLİRLİK", "Zararı büyüten koşul nedir?"),
+        ("KAPASİTE", "Riski azaltan hangi bilgi, araç veya destek var?"),
+    ]
+    y = H - 76 * mm
+    palette = [YELLOW, BLUE, RED, GREEN]
+    for index, ((label, question), color) in enumerate(zip(fields, palette)):
+        c.setFillColor(WHITE)
+        c.setStrokeColor(color)
+        c.setLineWidth(1.5)
+        c.roundRect(18 * mm, y - 30 * mm, W - 36 * mm, 33 * mm, 3 * mm, fill=1, stroke=1)
+        c.setFillColor(INK)
+        c.setFont("SafeSans-Bold", 9)
+        c.drawString(24 * mm, y - 7 * mm, f"{index + 1}. {label} - {question}")
+        c.setFont("SafeSans", 8)
+        c.drawString(24 * mm, y - 17 * mm, "Açıklama: _________________________________________________________________")
+        c.drawString(24 * mm, y - 27 * mm, "Düzey:   □ 1   □ 2   □ 3       Gerekçe: __________________________________________")
+        y -= 39 * mm
+
+    c.setFillColor(PALE)
+    c.roundRect(18 * mm, 20 * mm, W - 36 * mm, 46 * mm, 4 * mm, fill=1, stroke=0)
+    c.setFillColor(INK)
+    c.setFont("SafeSans-Bold", 9)
+    c.drawString(24 * mm, 57 * mm, "Seçilen risk azaltma eylemi")
+    c.setFont("SafeSans", 8)
+    c.drawString(24 * mm, 47 * mm, "____________________________________________________________________________")
+    c.drawString(24 * mm, 37 * mm, "Hangi bileşeni değiştirir? __________________  Nasıl doğrulanır? __________________")
+    c.drawString(24 * mm, 27 * mm, "Önceki eğitim önceliği: ________   Eylem sonrası yeniden değerlendirme: ________")
     c.showPage()
 
 
@@ -463,12 +551,12 @@ def archive_page(c: canvas.Canvas, page: int) -> None:
 def teacher_page(c: canvas.Canvas, page: int) -> None:
     page_title(c, "Öğretmen uygulama rehberi", "20-30 DAKİKALIK DERS", page)
     stages = [
-        ("Ön durum", "Yeni bir sahne gösterin; öğrenciden ilk kararını açıklamasını isteyin."),
-        ("İncele", "Özgün renderı ve ikincil riski birlikte inceleyin. Gerçek tehlike kullanılmaz."),
-        ("Sırala", "Öğrenci dört fiziksel kartı doğru sıraya dizer ve gerekçesini geri anlatır."),
-        ("Doğrula", "Akran; fark etme, kaçınma, eylem ve güvenli kalma adımlarını kontrol eder."),
-        ("Aktar", "Benzer fakat yeni bir sahne verin; renk ipucu olmadan doğru davranışı sorun."),
-        ("Kaydet", "İsimsiz gözlem formuna yalnız öğrenme göstergelerini işaretleyin."),
+        ("Ön durum", "Yeni bir sahne gösterin; öğrenciden tehlikeyi ve ilk kararını açıklamasını isteyin."),
+        ("Riski tanı", "Tehlike, maruziyet, zarar görebilirlik ve kapasiteyi 1-3 düzeyinde gerekçelendirin."),
+        ("Sinyali anla", "Renk, biçim, metin, ses ve dokunsal ipuçlarını birlikte inceleyin."),
+        ("Eyleme dönüştür", "Öğrenci dört fiziksel kartı sıralar ve seçiminin nedenini geri anlatır."),
+        ("Akranla doğrula", "Akran; risk bileşenini, kart sırasını ve gerekçeyi kontrol eder."),
+        ("Yeniden değerlendir", "Bir azaltma eylemi seçin; aynı ölçekle değişimi tartışıp isimsiz kaydedin."),
     ]
     y = H - 54 * mm
     for i, (name, desc) in enumerate(stages, 1):
@@ -509,16 +597,17 @@ def observation_page(c: canvas.Canvas, page: int) -> None:
     headers = ["Gösterge", "Bağımsız", "İpucuyla", "Henüz değil", "Not"]
     rows = [
         "Tehlikeyi açıkça adlandırdı",
+        "Maruziyet ile zarar görebilirliği ayırdı",
+        "Mevcut kapasiteyi belirledi",
         "Riskli davranıştan kaçındı",
         "Doğru güvenli eylemi seçti",
         "Kartları doğru sıraya dizdi",
         "Kararının nedenini açıkladı",
-        "Akranını doğru biçimde doğruladı",
         "Yeni sahneye aktarım yaptı",
     ]
     x0, y0 = 18 * mm, H - 75 * mm
     widths = [74 * mm, 24 * mm, 24 * mm, 25 * mm, 28 * mm]
-    row_h = 18 * mm
+    row_h = 14 * mm
     x = x0
     c.setFillColor(NAVY)
     for label, width in zip(headers, widths):
@@ -564,11 +653,11 @@ def local_map_page(c: canvas.Canvas, page: int) -> None:
     c.drawString(142 * mm, H - 64 * mm, "Görev")
     tasks = [
         "1. Alanı ve afet türünü seç.",
-        "2. İkincil riski işaretle.",
-        "3. Riskli davranışı yaz.",
-        "4. Güvenli eylemi sırala.",
-        "5. Yetkili/plan kaynağını doğrula.",
-        "6. Akran grubuna anlat.",
+        "2. Tehlike ve maruziyeti işaretle.",
+        "3. Zarar görebilirlik ve kapasiteyi yaz.",
+        "4. Azaltma eylemini seç.",
+        "5. Sinyal ve davranış kartını sırala.",
+        "6. Yetkili/plan kaynağını doğrula.",
     ]
     y = H - 74 * mm
     for task in tasks:
@@ -623,9 +712,9 @@ def sources_page(c: canvas.Canvas, page: int) -> None:
     page_title(c, "Kaynaklar ve kullanım notu", "DOĞRULANABİLİRLİK", page)
     sources = [
         ("Türk Japon Vakfı - 2026 yarışma çağrısı", "https://www.tjv.org.tr/ilkokul-ortaokul-ve-lise-ogrencilerine-yonelik-5-afet-risk-azaltma-proje-yarismasi/"),
+        ("AFAD - İl Afet Risk Azaltma Planları (İRAP)", "https://www.afad.gov.tr/il-afet-risk-azaltma-pl"),
+        ("UNDRR - Sendai Afet Risk Azaltma Çerçevesi 2015-2030", "https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030"),
         ("JICA - afet risk azaltma öğretmen el kitabı", "https://openjicareport.jica.go.jp/pdf/12037271_02.pdf"),
-        ("MEXT - bağımsız davranmayı geliştiren afet önleme eğitimi", "https://www.mext.go.jp/en/policy/education/lawandplan/title01/detail01/sdetail01/1373805.htm"),
-        ("JICA Türkiye - TJV ile afet eğitimi materyali örnekleri", "https://www.jica.go.jp/english/overseas/turkey/information/topics/2021/211112_02.html"),
         ("WCAG 2.2 - renk, klavye, kontrast ve medya erişilebilirliği", "https://www.w3.org/TR/WCAG22/"),
         ("HOLO-VISION GitHub arşivi", "https://github.com/Sev84/Holo-vision-Demo"),
     ]
@@ -661,6 +750,10 @@ def build() -> None:
     cover(c, page)
     page += 1
     intro_page(c, page)
+    page += 1
+    risk_model_page(c, page)
+    page += 1
+    risk_action_form_page(c, page)
     page += 1
     legend_page(c, page)
     page += 1

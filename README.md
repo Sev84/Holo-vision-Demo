@@ -1,10 +1,17 @@
 # SAFE SIGNAL
 
-SAFE SIGNAL, HOLO-VISION takımının Afet QR-Dinasyon çalışmasındaki gerçek QR okuma, beş kamu alanı, mevcut kart/yönerge görselleri ve alan seslerini; afet kaynaklı ikincil riskleri azaltmaya yönelik erişilebilir bir eğitim materyaline dönüştüren web destekli prototiptir.
+SAFE SIGNAL, HOLO-VISION takımının Afet QR-Dinasyon çalışmasındaki gerçek QR okuma, beş kamu alanı, mevcut kart/yönerge görselleri ve alan seslerini; kamu alanlarında afet riskini tanımaya, erişilebilir sinyali anlamaya ve doğru davranışı uygulamaya yönelik bir eğitim materyaline dönüştüren web destekli prototiptir.
 
-Ana ürün fiziksel ve basılabilir eğitim kitidir. Web uygulaması QR tanıma, senaryo seçme, davranış sıralama, etkileşimli kitap ve baskı desteği sağlar.
+Ana ürün fiziksel ve basılabilir eğitim kitidir. Web uygulaması dört aşamalı öğrenme rotasını destekler:
 
-`downloads/SAFE_SIGNAL_Baskiya_Hazir_Calisma_Kitabi.pdf` içindeki 18 sayfalık paket; öğrenci çalışma kitabını, öğretmen uygulama rehberini, isimsiz gözlem formunu ve beş kamu alanına ait kesilebilir kart sayfalarını birlikte içerir.
+1. **Riski Tanı:** Tehlike, maruziyet, zarar görebilirlik ve kapasiteyi gerekçeli olarak değerlendirir.
+2. **Sinyali Anla:** Renk, biçim, desen, piktogram, kısa metin ve sesi birlikte kullanır.
+3. **Eyleme Dönüştür:** Davranış kartlarını sıralatır, gerekçe ve akran doğrulaması ister.
+4. **Paylaş ve Uygula:** Etkileşimli kitap, yerel risk eylem kartı ve baskı desteği sağlar.
+
+`downloads/SAFE_SIGNAL_Baskiya_Hazir_Calisma_Kitabi.pdf` içindeki 20 sayfalık paket; riskin dört bileşenini, yerel risk eylem formunu, öğrenci çalışma kitabını, öğretmen uygulama rehberini, isimsiz gözlem formunu ve beş kamu alanına ait kesilebilir kart sayfalarını birlikte içerir.
+
+Webdeki `(tehlike × maruziyet × zarar görebilirlik) / kapasite` işlemi yalnız sınıf içi karşılaştırma ve gerekçelendirme modelidir. Resmî risk puanı, saha güvenlik değerlendirmesi veya afet tahmini değildir.
 
 TJV'nin son üç dönem lise yarı final ve sonuç listelerinden çıkarılan yarışma konumlandırması için [`docs/TJV_Lise_Proje_Karsilastirmasi.md`](docs/TJV_Lise_Proje_Karsilastirmasi.md) dosyasına bakın.
 
