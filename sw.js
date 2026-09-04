@@ -1,11 +1,12 @@
 "use strict";
 
-const CACHE_NAME = "safe-signal-v3";
+const CACHE_NAME = "safe-signal-v5";
 const LOCAL_ASSETS = [
   "./",
   "index.html",
   "styles.css",
   "app.js",
+  "firebase-stats.js",
   "manifest.webmanifest",
   "logo1.png",
   "logo111111.png",

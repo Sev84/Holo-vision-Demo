@@ -284,7 +284,7 @@ def cover(c: canvas.Canvas, page: int) -> None:
     c.setFont("SafeSans-Bold", 32)
     c.drawString(18 * mm, H - 54 * mm, "SAFE SIGNAL")
     c.setFont("SafeSans-Bold", 16)
-    c.drawString(18 * mm, H - 66 * mm, "Kamusal Alanlarda Afet Riskini")
+    c.drawString(18 * mm, H - 66 * mm, "Lise Düzeyinde Yerel Afet Riskini")
     c.drawString(18 * mm, H - 75 * mm, "Tanı - Sinyali Anla - Eyleme Geç")
     c.setFillColor(PAPER)
     c.roundRect(18 * mm, 44 * mm, W - 36 * mm, 68 * mm, 5 * mm, fill=1, stroke=0)
@@ -294,8 +294,9 @@ def cover(c: canvas.Canvas, page: int) -> None:
     para(
         c,
         "Riskin dört bileşeni, beş kamusal alan senaryosu, fiziksel davranış kartları, QR destekli sesli metin, "
-        "yerel risk eylem formu, akran doğrulama ve öğretmen gözlem formu. Web ve QR destekleyicidir; tüm etkinlikler "
-        "telefon veya internet olmadan da uygulanabilir.",
+        "yerel risk eylem formu, akran doğrulama ve öğretmen gözlem formu. İlk pilot 9-12. sınıf akranlarıyla "
+        "Kayaşehir'de okul ve okul çevresindeki bir durakta uygulanır. Web ve QR destekleyicidir; tüm etkinlikler "
+        "telefon veya internet olmadan da yürütülebilir.",
         26 * mm,
         88 * mm,
         W - 52 * mm,
@@ -309,7 +310,7 @@ def cover(c: canvas.Canvas, page: int) -> None:
 
 
 def intro_page(c: canvas.Canvas, page: int) -> None:
-    page_title(c, "Bu materyal ne öğretir?", "BAŞLANGIÇ", page)
+    page_title(c, "Lise uygulaması ve öğrenme akışı", "BAŞLANGIÇ", page)
     y = H - 48 * mm
     blocks = [
         ("1. Riski tanı", "Tehlike, maruziyet, zarar görebilirlik ve kapasiteyi birbirinden ayırır."),
@@ -330,12 +331,12 @@ def intro_page(c: canvas.Canvas, page: int) -> None:
     c.roundRect(18 * mm, 66 * mm, W - 36 * mm, 52 * mm, 4 * mm, fill=1, stroke=0)
     c.setFillColor(INK)
     c.setFont("SafeSans-Bold", 12)
-    c.drawString(24 * mm, 106 * mm, "Teknolojinin sınırı")
+    c.drawString(24 * mm, 106 * mm, "Başvuru ürünü ve teknolojinin sınırı")
     para(
         c,
-        "SAFE SIGNAL bir resmî uyarı, rota garantisi veya teknoloji yoğun güvenlik sistemi değildir. "
-        "QR okuyucu yalnız doğru eğitim modülünü açar; sesli metin ve büyük yazı erişimi destekler. "
-        "Kurumun güncel acil durum planı ve yetkili talimatı her zaman önceliklidir.",
+        "Başvuru ürünü basılı saha ve akran eğitimi kitidir. SAFE SIGNAL bir resmî uyarı, rota garantisi, "
+        "dijital oyun veya teknoloji yoğun güvenlik sistemi değildir. QR okuyucu yalnız eğitim modülünü açar; "
+        "sesli metin, büyük yazı ve yazdırma erişimi destekler. Kurum planı ve yetkili talimatı her zaman önceliklidir.",
         24 * mm,
         99 * mm,
         W - 48 * mm,
@@ -343,8 +344,9 @@ def intro_page(c: canvas.Canvas, page: int) -> None:
     )
     para(
         c,
-        "<b>Görsel kaynağı ilkesi:</b> Bu kitap yeni bir sahne üretmez. HOLO-VISION / Afet QR-Dinasyon "
-        "arşivindeki özgün 3B render, alan kartı ve QR tasarımlarını eğitim senaryolarıyla yeniden işler.",
+        "<b>Özgünlük sınırı:</b> 2024 HOLO-VISION / Afet QR-Dinasyon render ve kartları yalnız arşiv/referans "
+        "olarak gösterilir; yeni çıktı sayılmaz. Yeni SAFE SIGNAL yöntemi, kart içerikleri, saha kiti, anlama teyidi, "
+        "ölçme rubriği ve 2026-2027 pilot verileri bu yarışma için ayrıca üretilir.",
         24 * mm,
         79 * mm,
         W - 48 * mm,
@@ -523,11 +525,11 @@ def scenario_page(c: canvas.Canvas, s: dict, page: int) -> None:
 
 
 def archive_page(c: canvas.Canvas, page: int) -> None:
-    page_title(c, "Özgün görsellerin yeniden kullanımı", "PROJE ARŞİVİ", page)
+    page_title(c, "2024 tasarım arşivinin kullanımı", "PROJE GEÇMİŞİ", page)
     items = [
-        ("assets/original-project/city-render-top.jpeg", "Özgün üst görünüş 3B kent/rota renderı"),
-        ("assets/original-project/qr-card-family.jpeg", "Özgün beşli QR kart ailesi"),
-        ("assets/original-project/qr-card-anatomy.jpeg", "Özgün QR/Braille kart anatomisi"),
+        ("assets/original-project/city-render-top.jpeg", "2024 arşivi: üst görünüş 3B kent/rota renderı"),
+        ("assets/original-project/qr-card-family.jpeg", "2024 arşivi: beşli QR kart ailesi"),
+        ("assets/original-project/qr-card-anatomy.jpeg", "2024 arşivi: QR/Braille kart anatomisi"),
     ]
     x_positions = [18 * mm, 77 * mm, 136 * mm]
     for (path, caption), x in zip(items, x_positions):
@@ -537,9 +539,10 @@ def archive_page(c: canvas.Canvas, page: int) -> None:
         para(c, caption, x + 4 * mm, H - 160 * mm, 46 * mm, SMALL)
     para(
         c,
-        "Bu sayfadaki görseller yeni çizilmemiştir. HOLO-VISION / Afet QR-Dinasyon raporundaki gömülü özgün "
-        "dosyalar doğrudan kullanılmıştır. SAFE SIGNAL uyarlaması, web ve kitap üzerinde eklenen senaryo, "
-        "davranış kartı, alternatif metin ve sesli açıklama katmanıdır.",
+        "Bu görseller yeni proje çıktısı olarak sunulmaz; HOLO-VISION / Afet QR-Dinasyon çalışma geçmişini "
+        "şeffafça belgelemek için kullanılır. Yarışma kitinde yeni SAFE SIGNAL kart kimlikleri ve içerikleri yer alır. "
+        "Yeni eğitim yöntemi; yerel risk gözlemi, erişilebilir çoklu işaret dili, geri anlatım, akran doğrulama ve "
+        "ön-son ölçüm döngüsüdür.",
         24 * mm,
         79 * mm,
         W - 48 * mm,
@@ -640,7 +643,7 @@ def observation_page(c: canvas.Canvas, page: int) -> None:
 
 
 def local_map_page(c: canvas.Canvas, page: int) -> None:
-    page_title(c, "Yerel risk haritası etkinliği", "JAPONYA DENEYİMİYLE UYUMLU", page)
+    page_title(c, "Kayaşehir lise yerel risk pilotu", "OKUL + DURAK", page)
     image_path = ROOT / "assets" / "original-project" / "city-render-top.jpeg"
     c.setFillColor(PALE)
     c.roundRect(18 * mm, H - 177 * mm, 112 * mm, 125 * mm, 4 * mm, fill=1, stroke=0)
@@ -667,9 +670,12 @@ def local_map_page(c: canvas.Canvas, page: int) -> None:
     c.roundRect(18 * mm, 49 * mm, W - 36 * mm, 48 * mm, 4 * mm, fill=1, stroke=0)
     para(
         c,
-        "JICA afet eğitimi rehberleri öğretmen materyali, yerel risk/tehlike haritası, tartışma, tatbikat ve "
-        "izleme-değerlendirme döngülerini birlikte ele alır. SAFE SIGNAL bu yaklaşımı, öğrencinin kendi "
-        "kamusal alanını inceleyip karar kartlarını yeniden sınamasıyla uygular. Harita bir resmî tahliye planı değildir.",
+        "<b>Hedef:</b> Lise öğrencileri 9-12. sınıf akranlarıyla okul ve okul çevresindeki durağı inceler. "
+        "Coğrafyada yerel afet riski; bilişimde erişilebilir arayüz/QR; tasarım ve mesleki çalışmalarda prototip, "
+        "güvenli davranış ve kullanıcı testiyle ilişki kurulur.<br/><br/>"
+        "<b>Dört ölçüt:</b> yerel risk - okul/durak; özgünlük - anlama teyidi ve çoklu işaret dili; öğrenme - "
+        "oyunlaştırma ve akran paylaşımı; yaygınlaştırma - düşük maliyetli basılı/çevrimdışı kit. Harita resmî "
+        "tahliye planı değildir.",
         24 * mm,
         87 * mm,
         W - 48 * mm,

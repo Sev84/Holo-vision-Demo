@@ -1,0 +1,57 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "renk": {
+      ".read": true,
+      ".write": true
+    },
+    "safeSignal": {
+      "v1": {
+        ".read": "auth != null",
+        "pilotRecords": {
+          "$recordId": {
+            ".write": "auth != null && !data.exists()",
+            ".validate": "newData.hasChildren(['district', 'location', 'scenario', 'participants', 'preCorrect', 'postCorrect', 'durationBand', 'date', 'source', 'schemaVersion', 'createdAt'])",
+            "district": {
+              ".validate": "newData.isString() && newData.val() === 'Başakşehir'"
+            },
+            "location": {
+              ".validate": "newData.isString() && (newData.val() === 'kayasehir_okul' || newData.val() === 'kayasehir_durak' || newData.val() === 'park' || newData.val() === 'hastane' || newData.val() === 'ticari' || newData.val() === 'diger_okul')"
+            },
+            "scenario": {
+              ".validate": "newData.isString() && (newData.val() === 'durak' || newData.val() === 'okul' || newData.val() === 'park' || newData.val() === 'hastane' || newData.val() === 'ticari')"
+            },
+            "participants": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 60 && newData.val() % 1 === 0"
+            },
+            "preCorrect": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= newData.parent().child('participants').val() && newData.val() % 1 === 0"
+            },
+            "postCorrect": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= newData.parent().child('participants').val() && newData.val() % 1 === 0"
+            },
+            "durationBand": {
+              ".validate": "newData.isString() && (newData.val() === '0-15' || newData.val() === '16-30' || newData.val() === '31-45' || newData.val() === '46-60' || newData.val() === '60+')"
+            },
+            "date": {
+              ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+            },
+            "source": {
+              ".validate": "newData.isString() && newData.val() === 'teacher-aggregate'"
+            },
+            "schemaVersion": {
+              ".validate": "newData.isNumber() && newData.val() === 1"
+            },
+            "createdAt": {
+              ".validate": "newData.isNumber() && newData.val() <= now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

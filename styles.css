@@ -1295,6 +1295,103 @@ footer p {
   line-height: 1.35;
 }
 
+.level-fit {
+  padding-top: clamp(58px, 7vw, 92px);
+}
+
+.submission-note {
+  display: grid;
+  min-width: min(100%, 330px);
+  max-width: 390px;
+  gap: 6px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-left: 8px solid var(--yellow);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.submission-note strong {
+  color: var(--green);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.submission-note span {
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.submission-note small,
+.level-workflow p,
+.criteria-grid span,
+.curriculum-note {
+  color: var(--muted);
+}
+
+.level-workflow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.level-workflow article {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.level-workflow article > span {
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.level-workflow h3 {
+  margin: 14px 0 8px;
+  font-size: 1.1rem;
+}
+
+.level-workflow p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.criteria-grid p {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 17px 18px;
+  border-radius: 14px;
+  background: var(--mint);
+}
+
+.criteria-grid strong {
+  color: var(--green);
+}
+
+.criteria-grid span {
+  font-size: 0.8rem;
+}
+
+.curriculum-note {
+  margin: 18px 0 0;
+  padding: 18px 20px;
+  border: 1px dashed var(--green);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
 .risk-lab {
   border-block: 1px solid var(--line);
 }
@@ -1680,6 +1777,254 @@ footer p {
   font-weight: 750;
 }
 
+.pilot-data {
+  background:
+    linear-gradient(135deg, rgba(223, 243, 233, 0.72), rgba(255, 255, 255, 0.92)),
+    var(--surface);
+}
+
+.firebase-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: min(100%, 330px);
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(16, 58, 52, 0.08);
+}
+
+.firebase-status-card .status-dot {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 2px var(--yellow);
+}
+
+.firebase-status-card strong,
+.firebase-status-card small {
+  display: block;
+}
+
+.firebase-status-card small {
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.firebase-status-card[data-status="connected"] .status-dot {
+  background: var(--green);
+  box-shadow: 0 0 0 2px var(--green);
+}
+
+.firebase-status-card[data-status="warning"] .status-dot {
+  background: var(--yellow);
+  box-shadow: 0 0 0 2px var(--yellow);
+}
+
+.firebase-status-card[data-status="error"] .status-dot {
+  background: var(--red);
+  box-shadow: 0 0 0 2px var(--red);
+}
+
+.pilot-data-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 0.82fr);
+  gap: clamp(22px, 4vw, 42px);
+  align-items: start;
+}
+
+.pilot-form,
+.pilot-dashboard {
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.pilot-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pilot-form legend {
+  margin-bottom: 20px;
+  font-size: 1.55rem;
+  font-weight: 900;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-grid label {
+  display: grid;
+  gap: 7px;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.form-grid input,
+.form-grid select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.consent-check {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 11px;
+  margin: 22px 0 18px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.consent-check input {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--forest);
+}
+
+.pilot-form .feedback {
+  min-height: 28px;
+  margin-top: 13px;
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.dashboard-heading h3 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.stat-grid article {
+  min-height: 112px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+}
+
+.stat-grid span,
+.stat-grid small {
+  display: block;
+}
+
+.stat-grid span {
+  color: var(--forest);
+  font-size: clamp(1.8rem, 5vw, 2.65rem);
+  font-weight: 950;
+  line-height: 1;
+}
+
+.stat-grid small {
+  margin-top: 9px;
+  color: var(--muted);
+  font-weight: 750;
+}
+
+.improvement-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--forest);
+  color: #fff;
+}
+
+.improvement-card strong {
+  color: #fff;
+  font-size: 1.18rem;
+}
+
+.location-stats {
+  margin-top: 24px;
+}
+
+.location-stats h4 {
+  margin: 0 0 12px;
+}
+
+#location-stat-list {
+  display: grid;
+  gap: 11px;
+}
+
+#location-stat-list > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding-bottom: 13px;
+  overflow: hidden;
+}
+
+#location-stat-list i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--green) var(--share), var(--line) var(--share));
+}
+
+.empty-state {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.high-contrast .pilot-data,
+.high-contrast .firebase-status-card,
+.high-contrast .pilot-form,
+.high-contrast .pilot-dashboard,
+.high-contrast .form-grid input,
+.high-contrast .form-grid select {
+  background: #000;
+}
+
+.high-contrast .stat-grid span {
+  color: #fff;
+}
+
+.high-contrast .improvement-card,
+.high-contrast .improvement-card strong {
+  background: #ffff00;
+  color: #000;
+}
+
 @media (max-width: 1020px) {
   .site-header {
     align-items: flex-start;
@@ -1720,6 +2065,11 @@ footer p {
   }
 
   .signal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .level-workflow,
+  .criteria-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1878,6 +2228,9 @@ footer p {
   }
 
   .signal-grid,
+  .level-workflow,
+  .criteria-grid,
+  .pilot-data-grid,
   .choice-grid,
   .scanner-grid,
   .download-grid,
@@ -1913,6 +2266,11 @@ footer p {
 
   .input-row {
     display: grid;
+  }
+
+  .form-grid,
+  .stat-grid {
+    grid-template-columns: 1fr;
   }
 
   .download-grid p {
@@ -2001,12 +2359,16 @@ footer p {
   }
 
   .signal-grid,
+  .level-workflow,
+  .criteria-grid,
   .download-grid,
   .provenance-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .method-card,
+  .level-workflow article,
+  .criteria-grid p,
   .download-grid article,
   .provenance-grid p,
   .plain-note,

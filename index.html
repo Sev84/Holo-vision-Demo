@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" integrity="sha384-hStSInNIZ8ljtOVrmrgf7zdHMapaLBWoSnPTtF0nzsybp4+LuhDz6sHuEVpWIX8o" crossorigin="anonymous"></script>
   <script defer src="app.js"></script>
+  <script type="module" src="firebase-stats.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Ana içeriğe geç</a>
@@ -38,9 +39,11 @@
     <nav aria-label="Ana menü">
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">Menü</button>
       <ul id="primary-menu">
+        <li><a href="#lise-uyum">Lise uygulaması</a></li>
         <li><a href="#risk-lab">Riski tanı</a></li>
         <li><a href="#sinyal">Sinyali anla</a></li>
         <li><a href="#eylem">Eyleme dönüştür</a></li>
+        <li><a href="#pilot-verisi">Pilot verisi</a></li>
         <li><a href="#qr-lab">QR okut</a></li>
         <li><a href="#kitap">Etkileşimli kitap</a></li>
         <li><a href="#indirilebilirler">İndirilebilirler</a></li>
@@ -59,7 +62,7 @@
           <a class="button secondary" href="#qr-lab">QR kod okut</a>
         </div>
         <ul class="trust-list" aria-label="Temel özellikler">
-          <li><span aria-hidden="true">✓</span> Kişisel veri ve konum kaydı yok</li>
+          <li><span aria-hidden="true">✓</span> Kesin GPS ve kişisel veri kaydı yok</li>
           <li><span aria-hidden="true">✓</span> Kamera yalnız kullanıcı isteğiyle açılır</li>
           <li><span aria-hidden="true">✓</span> Telefon olmadan basılı materyalle çalışır</li>
         </ul>
@@ -85,6 +88,37 @@
         <li><span>3</span><strong>Eyleme dönüştür</strong><small>Sırala · gerekçelendir · akranınla doğrula</small></li>
         <li><span>4</span><strong>Paylaş ve uygula</strong><small>Yazdır · yerel eylem formunu tamamla</small></li>
       </ol>
+    </section>
+
+    <section class="section level-fit" id="lise-uyum" aria-labelledby="level-fit-title">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">LİSE DÜZEYİ · YEREL PİLOT · ÖĞRENCİ ÜRETİMİ</p>
+          <h2 id="level-fit-title">Kayaşehir’de okul ve durakla başlayan uygulanabilir eğitim modeli</h2>
+          <p>SAFE SIGNAL’i lise öğrencileri geliştirir; ilk pilotu 9–12. sınıf akranlarıyla okulda ve okul çevresindeki bir durakta yürütür. Başarı, bir web sitesinin çalışmasıyla değil; öğrencinin yerel riski fark etmesi, doğru ilk davranışı seçmesi, gerekçelendirmesi ve akranına aktarabilmesiyle ölçülür.</p>
+        </div>
+        <aside class="submission-note" aria-label="Yarışma konumlandırması">
+          <strong>Başvuru ürünü</strong>
+          <span>Basılı saha ve akran eğitimi kiti</span>
+          <small>QR ve web; dijital oyun değil, erişilebilir ses, yönerge, yazdırma ve uygulama desteğidir.</small>
+        </aside>
+      </div>
+
+      <div class="level-workflow" role="list" aria-label="Lise öğrencilerinin uygulama görevleri">
+        <article role="listitem"><span>01</span><h3>Yerel risk yürüyüşü</h3><p>Öğrenciler öğretmen eşliğinde okul ve durakta tehlike, maruziyet, zarar görebilirlik ve kapasiteyi gözlemleyip kanıtlar.</p></article>
+        <article role="listitem"><span>02</span><h3>Erişilebilir kart üretimi</h3><p>Renk, biçim, piktogram, kısa fiil, doku ve sesin aynı mesajı vermesi için SAFE SIGNAL kartlarını hazırlar ve kullanıcıyla dener.</p></article>
+        <article role="listitem"><span>03</span><h3>Akran uygulaması</h3><p>Ön uygulama, fiziksel kart sıralama, geri anlatım ve akran doğrulama döngüsünü yönetir; telefon zorunlu değildir.</p></article>
+        <article role="listitem"><span>04</span><h3>Kanıta dayalı geliştirme</h3><p>Paralel senaryolarla doğru ilk davranış, sıra, gerekçe ve süreyi isimsiz ölçer; sonuçlara göre materyali iyileştirir.</p></article>
+      </div>
+
+      <div class="criteria-grid" aria-label="TJV değerlendirme ölçütleriyle uyum">
+        <p><strong>Yerel risk</strong><span>Kayaşehir okul–durak pilotu</span></p>
+        <p><strong>Özgünlük</strong><span>Anlama teyidi ve erişilebilir çoklu işaret dili</span></p>
+        <p><strong>Öğrenme</strong><span>Oyunlaştırma, akran paylaşımı ve eş zamanlı kullanım</span></p>
+        <p><strong>Yaygınlaştırma</strong><span>Düşük maliyetli, basılabilir ve çevrimdışı kit</span></p>
+      </div>
+
+      <p class="curriculum-note"><strong>Öğretim programı ilişkisi:</strong> Coğrafyada afet tehlikesi ve yerel risk; bilişimde erişilebilir arayüz ve QR içeriği; tasarım/mesleki çalışmalarda prototipleme, güvenli davranış ve kullanıcı testi; sosyal katılımda akran eğitimi.</p>
     </section>
 
     <section class="section surface risk-lab" id="risk-lab" aria-labelledby="risk-title">
@@ -287,11 +321,119 @@
       </article>
     </section>
 
+    <section class="section pilot-data" id="pilot-verisi" aria-labelledby="pilot-data-title">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow">FIREBASE · safeSignal/v1 · TOPLU PİLOT VERİSİ</p>
+          <h2 id="pilot-data-title">Uygulama alanını ve davranış değişimini kaydet</h2>
+          <p>Bu bölüm öğrenci takibi yapmaz. Öğretmen veya uygulayıcı, etkinlik bittikten sonra yalnız toplu sonuçları kaydeder. Konum; kesin GPS yerine seçilen kamu alanı türü olarak tutulur.</p>
+        </div>
+        <aside class="firebase-status-card" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <strong id="firebase-status-title">Firebase bağlantısı kuruluyor</strong>
+            <small id="firebase-status-detail">SAFE SIGNAL etiketi kontrol ediliyor.</small>
+          </div>
+        </aside>
+      </div>
+
+      <div class="pilot-data-grid">
+        <form class="pilot-form" id="pilot-record-form">
+          <fieldset>
+            <legend>Toplu uygulama kaydı</legend>
+            <div class="form-grid">
+              <label>
+                Uygulama alanı
+                <select id="pilot-location" name="location" required>
+                  <option value="">Alan seçin</option>
+                  <option value="kayasehir_okul">Kayaşehir · okul</option>
+                  <option value="kayasehir_durak">Kayaşehir · otobüs durağı</option>
+                  <option value="park">Park / açık alan</option>
+                  <option value="hastane">Sağlık hizmeti alanı</option>
+                  <option value="ticari">Ticari alan</option>
+                  <option value="diger_okul">Diğer okul</option>
+                </select>
+              </label>
+              <label>
+                Senaryo
+                <select id="pilot-scenario" name="scenario" required>
+                  <option value="">Senaryo seçin</option>
+                  <option value="durak">Hasarlı otobüs durağı</option>
+                  <option value="okul">Artçı sarsıntı ve yeniden giriş</option>
+                  <option value="park">Şiddetli yağış ve ani su yükselmesi</option>
+                  <option value="hastane">Hasarlı hastane koridoru</option>
+                  <option value="ticari">Duman, kırık cam ve kalabalık</option>
+                </select>
+              </label>
+              <label>
+                Katılımcı sayısı
+                <input id="pilot-participants" name="participants" type="number" min="1" max="60" inputmode="numeric" required>
+              </label>
+              <label>
+                Ön uygulamada doğru davranış
+                <input id="pilot-pre-correct" name="preCorrect" type="number" min="0" max="60" inputmode="numeric" required>
+              </label>
+              <label>
+                Son uygulamada doğru davranış
+                <input id="pilot-post-correct" name="postCorrect" type="number" min="0" max="60" inputmode="numeric" required>
+              </label>
+              <label>
+                Uygulama süresi
+                <select id="pilot-duration" name="durationBand" required>
+                  <option value="">Süre aralığı seçin</option>
+                  <option value="0-15">15 dakikaya kadar</option>
+                  <option value="16-30">16–30 dakika</option>
+                  <option value="31-45">31–45 dakika</option>
+                  <option value="46-60">46–60 dakika</option>
+                  <option value="60+">60 dakikadan uzun</option>
+                </select>
+              </label>
+              <label>
+                Uygulama tarihi
+                <input id="pilot-date" name="date" type="date" required>
+              </label>
+            </div>
+            <label class="consent-check">
+              <input id="pilot-consent" name="consent" type="checkbox" required>
+              <span>Bu kaydın toplu olduğunu; ad, e-posta, telefon, öğrenci numarası, kesin koordinat veya cihaz kimliği içermediğini onaylıyorum.</span>
+            </label>
+            <button class="button primary" id="pilot-submit" type="submit">Toplu sonucu Firebase’e kaydet</button>
+            <p class="feedback" id="pilot-form-feedback" role="status"></p>
+          </fieldset>
+        </form>
+
+        <section class="pilot-dashboard" aria-labelledby="pilot-dashboard-title">
+          <div class="dashboard-heading">
+            <div>
+              <p class="eyebrow">CANLI TOPLU SONUÇ</p>
+              <h3 id="pilot-dashboard-title">SAFE SIGNAL pilot özeti</h3>
+            </div>
+            <button class="text-button" id="pilot-refresh" type="button">Yenile</button>
+          </div>
+          <div class="stat-grid" aria-live="polite">
+            <article><span id="stat-sessions">0</span><small>Tamamlanan uygulama</small></article>
+            <article><span id="stat-participants">0</span><small>Toplam katılımcı</small></article>
+            <article><span id="stat-pre-rate">—</span><small>Ön uygulama doğruluğu</small></article>
+            <article><span id="stat-post-rate">—</span><small>Son uygulama doğruluğu</small></article>
+          </div>
+          <div class="improvement-card">
+            <span>Davranış gelişimi</span>
+            <strong id="stat-improvement">Veri bekleniyor</strong>
+          </div>
+          <div class="location-stats">
+            <h4>Uygulama alanlarına göre katılım</h4>
+            <div id="location-stat-list"><p class="empty-state">Henüz doğrulanmış pilot kaydı yok.</p></div>
+          </div>
+          <p class="small-note">Küçük grupları korumak için alan dağılımı, toplam katılımcı sayısı 10’a ulaşmadan ayrıntılı gösterilmez. Bu değerler yarışma kanıtı olarak kullanılmadan önce basılı gözlem formlarıyla karşılaştırılmalıdır.</p>
+        </section>
+      </div>
+    </section>
+
     <section class="section surface" id="qr-lab" aria-labelledby="qr-title">
       <div class="section-heading">
         <p class="eyebrow">QR DESTEĞİ · CİHAZ İÇİNDE ÇÖZÜMLEME</p>
-        <h2 id="qr-title">Eski QR kartını okut, yeni öğrenme senaryosunu aç</h2>
-        <p>Afet QR-Dinasyon çalışmasındaki beş gerçek bağlantı, SAFE SIGNAL içinde ilgili eğitim senaryosuna yönlendirilir. Kamera görüntüsü ve yüklediğin QR resmi sunucuya gönderilmez.</p>
+        <h2 id="qr-title">SAFE SIGNAL kartını okut, öğrenme senaryosunu aç</h2>
+        <p>Yarışma kitinde yeni SAFE SIGNAL kart kimlikleri ve içerikleri kullanılacaktır. Önceki Afet QR-Dinasyon bağlantıları yalnız geliştirme arşivindeki kartları denemek için geriye uyumludur. Kamera görüntüsü ve yüklediğin QR resmi sunucuya gönderilmez.</p>
       </div>
       <div class="scanner-grid">
         <div class="camera-panel">
@@ -337,7 +479,7 @@
         <div>
           <p class="eyebrow">4 · PAYLAŞ VE UYGULA</p>
           <h2 id="book-title">Etkileşimli SAFE SIGNAL kitabı</h2>
-          <p>Riskin dört bileşeninden erişilebilir sinyal diline, doğru eylemden ölçmeye uzanan; harici hesap ve veri aktarımı olmadan çalışan öğrenme kitabı.</p>
+          <p>Riskin dört bileşeninden erişilebilir sinyal diline, doğru eylemden ölçmeye uzanan öğrenme kitabı. Kitabın kendisi çevrimdışı çalışır; yalnız isteğe bağlı toplu pilot formu Firebase’e veri gönderir.</p>
         </div>
         <button type="button" class="button secondary" id="print-book">Baskıya hazır görünümü aç</button>
       </div>
@@ -384,7 +526,7 @@
         <div>
           <p class="eyebrow">Mevcut proje görselleri</p>
           <h3 id="legacy-title">Afet QR-Dinasyon’dan korunan tasarım dili</h3>
-          <p>Bu görseller yeni üretilmedi; HOLO-VISION takımının önceki çalışma dosyalarından doğrudan alınmıştır. SAFE SIGNAL’de yön bulma ürünü göstermek için değil, fiziksel eğitim materyalinin gelişimini belgelemek için kullanılır.</p>
+          <p>Bu görseller yeni üretilmedi; HOLO-VISION takımının önceki çalışma dosyalarından alınmıştır. Başvurunun yeni çıktısı sayılmaz; yalnız tasarım geçmişini gösterir. SAFE SIGNAL’in özgün çıktıları yeni saha kiti, erişilebilir işaret yöntemi, anlama teyidi, uygulama yönergesi ve yeni pilot verileridir.</p>
         </div>
         <div class="legacy-images">
           <figure><img src="KARTLAR.png" alt="Önceki çalışmada hazırlanan beş renkli QR kartının toplu görünümü"><figcaption>QR kart seti</figcaption></figure>
@@ -400,10 +542,10 @@
         <h2 id="provenance-title">Yeni işlev, açık kaynak izi, doğrulanabilir iddia</h2>
       </div>
       <div class="provenance-grid">
-        <p><strong>Korunanlar:</strong> HOLO-VISION takımının Afet QR-Dinasyon çalışmasındaki gerçek QR okuma, beş kamu alanı, mevcut kart ve yönerge görselleri ile önceden kaydedilmiş alan sesleri.</p>
-        <p><strong>Değişenler:</strong> Yön bulma ve donanım gösterimi yerine; tehlike, maruziyet, zarar görebilirlik ve kapasiteyi değerlendirme, azaltma eylemi seçme, doğru davranışı sıralama ve basılı materyalle uygulama.</p>
-        <p><strong>Kullanılmayanlar:</strong> Arduino, akıllı ayakkabı, renk sensörü, canlı konum, yapay zekâ çevre analizi, rastgele ziyaretçi/tarama sayıları ve API anahtarı toplama.</p>
-        <p><strong>Gizlilik:</strong> Site hesap açtırmaz, analitik çalıştırmaz, konum istemez. QR görüntüsü tarayıcı içinde işlenir; sonuçlar yalnız açık oturumda tutulur.</p>
+        <p><strong>Arşiv/referans olarak korunanlar:</strong> HOLO-VISION takımının 2024 Afet QR-Dinasyon çalışmasındaki beş kamu alanı, mevcut renderlar, kart/yönerge görselleri ve alan sesleri. Bunlar yeni sonuç veya yeni ürün gibi sunulmaz.</p>
+        <p><strong>Bu yarışma için özgün olarak geliştirilenler:</strong> Yeni SAFE SIGNAL kart içerikleri ve kimlikleri; yerel risk yürüyüşü; anlama teyidi; akran uygulaması; basılı çalışma kitabı; ölçme rubriği; erişilebilir web desteği ve 2026–2027 pilot verileri.</p>
+        <p><strong>Kullanılmayanlar:</strong> Arduino, akıllı ayakkabı, renk sensörü, canlı GPS, yapay zekâ çevre analizi, rastgele ziyaretçi/tarama sayıları ve kullanıcıdan API anahtarı toplama.</p>
+        <p><strong>Gizlilik:</strong> QR görüntüsü tarayıcı içinde işlenir. Firebase yalnız uygulayıcının açık onayıyla; alan türü, senaryo ve toplu ön/son sonuçları <code>safeSignal/v1</code> etiketi altında saklar. Ad, iletişim bilgisi, kesin koordinat ve cihaz kimliği veri alanlarına yazılmaz.</p>
         <p><strong>Öğrenme omurgası:</strong> KÜRE’deki “Afet Risk Değerlendirme Yöntemleri” yazısının risk bileşenleri ile “Renklerden Dirence” yazısının çok kanallı ve kapsayıcı tasarım ilkesi, SAFE SIGNAL için yeni etkinliklere dönüştürülmüştür.</p>
       </div>
       <p class="disclaimer"><strong>Güvenlik notu:</strong> Bu eğitim materyali resmî afet uyarılarının, kurum tahliye planlarının ve yetkili personel talimatlarının yerini tutmaz. Gerçek bir olayda AFAD ve ilgili kurumların güncel yönlendirmeleri izlenmelidir.</p>
